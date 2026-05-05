@@ -13,16 +13,57 @@
   <div id="terminal"></div>
 
   <script src="https://unpkg.com/xterm/lib/xterm.js"></script>
-  <script>
-    const term = new Terminal({ cursorBlink: true });
-    term.open(document.getElementById('terminal'));
+<script>
+  const term = new Terminal({ cursorBlink: true });
+  term.open(document.getElementById('terminal'));
 
-    term.writeln("Welcome to the API Demo Terminal");
-    term.writeln("Type commands like:");
-    term.writeln("GET /courses/1");
-    term.writeln("POST /courses");
-    term.writeln("");
-    term.write("$ ");
-  </script>
+  term.writeln("Welcome to the API Demo Terminal");
+  term.writeln("Type commands like:");
+  term.writeln("GET /courses/1");
+  term.writeln("POST /courses");
+  term.writeln("");
+  term.write("$ ");
+
+  let input = "";
+
+  // Capture keyboard input
+  term.onKey(e => {
+    const char = e.key;
+    const ev = e.domEvent;
+
+    if (ev.key === "Enter") {
+      handleCommand(input.trim());
+      input = "";
+      term.write("\r\n$ ");
+    } else if (ev.key === "Backspace") {
+      if (input.length > 0) {
+        input = input.slice(0, -1);
+        term.write("\b \b");
+      }
+    } else {
+      input += char;
+      term.write(char);
+    }
+  });
+
+  function handleCommand(cmd) {
+    if (cmd.toUpperCase().startsWith("GET")) {
+      term.writeln("→ Demonstrating GET request...");
+      term.writeln("GET retrieves data from the server without changing anything.");
+      term.writeln("Example response:");
+      term.writeln('{"id":1,"name":"Intro to Programming","credits":3}');
+    } else if (cmd.toUpperCase().startsWith("POST")) {
+      term.writeln("→ Demonstrating POST request...");
+      term.writeln("POST sends new data to the server.");
+      term.writeln("Example response:");
+      term.writeln('{"id":2,"name":"Skiing 101","credits":1}');
+    } else if (cmd.trim() === "") {
+      term.writeln("");
+    } else {
+      term.writeln(`Unknown command: ${cmd}`);
+    }
+  }
+</script>
+
 </body>
 </html>
