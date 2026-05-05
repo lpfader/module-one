@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>API Demo Terminal</title>
+  <link rel="stylesheet" href="https://unpkg.com/xterm/css/xterm.css" />
+  <style>
+    body { background: #111; margin: 0; }
+    #terminal { height: 100vh; width: 100vw; }
+  </style>
+</head>
+<body>
+  <div id="terminal"></div>
+
+  <script src="https://unpkg.com/xterm/lib/xterm.js"></script>
+  <script>
+    const term = new Terminal({ cursorBlink: true });
+    term.open(document.getElementById('terminal'));
+
+    term.writeln("Welcome to the API Demo Terminal");
+    term.writeln("Type commands like:");
+    term.writeln("GET /courses/1");
+    term.writeln("POST /courses");
+    term.writeln("");
+    term.write("$ ");
+  </script>
+</body>
+</html>
